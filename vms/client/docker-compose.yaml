@@ -1,0 +1,66 @@
+version: '3.3'
+
+services:
+  # Датчики температуры
+  temp_1:
+    image: banya242/sensor-sim:latest
+    container_name: sensor_temp_main
+    environment:
+      - SENSOR_NAME=Temp_Main
+      - SENSOR_TYPE=temperature
+      - SENSOR_INTERVAL=2
+      - BROKER_IP=192.168.30.1
+    restart: always
+
+  temp_2:
+    image: banya242/sensor-sim:latest
+    container_name: sensor_temp_aux
+    environment:
+      - SENSOR_NAME=Temp_Aux
+      - SENSOR_TYPE=temperature
+      - SENSOR_INTERVAL=3
+      - BROKER_IP=192.168.30.1
+    restart: always
+
+  # Датчики давления
+  press_1:
+    image: banya242/sensor-sim:latest
+    container_name: sensor_press_boiler
+    environment:
+      - SENSOR_NAME=Press_Boiler
+      - SENSOR_TYPE=pressure
+      - SENSOR_INTERVAL=5
+      - BROKER_IP=192.168.30.1
+    restart: always
+
+  press_2:
+    image: banya242/sensor-sim:latest
+    container_name: sensor_press_line
+    environment:
+      - SENSOR_NAME=Press_Line
+      - SENSOR_TYPE=pressure
+      - SENSOR_INTERVAL=4
+      - BROKER_IP=192.168.30.1
+    restart: always
+
+  # Датчик тока
+  current_1:
+    image: banya242/sensor-sim:latest
+    container_name: sensor_current_pump
+    environment:
+      - SENSOR_NAME=Current_Pump
+      - SENSOR_TYPE=current
+      - SENSOR_INTERVAL=2
+      - BROKER_IP=192.168.30.1
+    restart: always
+
+  # Датчик вибрации
+  vibr_1:
+    image: banya242/sensor-sim:latest
+    container_name: sensor_vibr_motor
+    environment:
+      - SENSOR_NAME=Vibr_Motor
+      - SENSOR_TYPE=vibration
+      - SENSOR_INTERVAL=1
+      - BROKER_IP=192.168.30.1
+    restart: always
